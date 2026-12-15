@@ -8,6 +8,11 @@ license.workspace = true
 name = "rscode"
 path = "src/main.rs"
 
+[lib]
+name = "rscode"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
 [lints]
 workspace = true
 
@@ -29,8 +34,6 @@ icu_segmenter = "2"
 ttf-parser = "0.25"
 wuff = "0.2"
 raw-window-handle = "0.6"
-gpui.workspace = true
-gpui_platform = { workspace = true, features = ["font-kit", "wayland", "x11"] }
 icu_normalizer = { version = "2.4", default-features = false, features = ["compiled_data"] }
 serde.workspace = true
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
@@ -45,6 +48,19 @@ textmate = { path = "../textmate" }
 treesitter = { path = "../treesitter" }
 image = { version = "0.25", default-features = false, features = ["png"] }
 url = "2"
+
+# Desktop platform backends
+[target.'cfg(not(target_os = "android"))'.dependencies]
+gpui.workspace = true
+gpui_platform = { workspace = true, features = ["font-kit", "wayland", "x11"] }
+
+# Android platform backend
+[target.'cfg(target_os = "android")'.dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.4", default-features = false }
+gpui-mobile = { package = "gpui-pre-mobile", version = "0.1.0" }
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.14"
+log = "0.4"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6"
@@ -123,10 +139,12 @@ embed-resource = "3"
 regex = "1"
 serde_json.workspace = true
 
-[dev-dependencies]
-exthost = { path = "../exthost", features = ["test-support"] }
+[target.'cfg(not(target_os = "android"))'.dev-dependencies]
 gpui = { workspace = true, features = ["test-support"] }
 gpui_platform = { workspace = true, features = ["font-kit", "test-support"] }
+
+[dev-dependencies]
+exthost = { path = "../exthost", features = ["test-support"] }
 
 [features]
 screenshot = ["gpui/test-support", "gpui_platform/test-support"]
