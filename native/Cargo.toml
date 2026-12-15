@@ -60,8 +60,3 @@ opt-level = 1
 debug = "limited"
 lto = "fat"
 codegen-units = 1
-
-# The Android Port
-[target.'cfg(target_os = "android")'.dependencies]
-gpui = { package = "gpui-pre", version = "=0.3.4", default-features = false }
-gpui-mobile = { package = "gpui-pre-mobile", version = "0.1.0" }
