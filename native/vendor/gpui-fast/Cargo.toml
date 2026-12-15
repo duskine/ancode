@@ -1,14 +1,14 @@
-# Vendored from https://github.com/longbridge/gpui-fast at c606fa619ddeed9fb6b2635a9a3ecba31b70f99e: the workspace part of its root Cargo.toml that the
+# Vendored from https://github.com/duskine/gpui-fast at 7fa9121303c53fc31e4d86405185ba7bdb996a3a: the workspace part of its root Cargo.toml that the
 # vendored crates inherit from. Members are the vendored crates; every other gpui-fast crate stays the git dependency.
 [workspace]
 resolver = "2"
-members = ["crates/gpui", "crates/gpui_platform_android", "crates/gpui_platform_apple", "crates/gpui_platform_linux", "crates/gpui_platform_windows"]
+members = ["crates/gpui", "crates/gpui_platform_apple", "crates/gpui_platform_linux", "crates/gpui_platform_windows"]
 
 [workspace.package]
 version = "0.3.0"
 publish = false
 edition = "2024"
-repository = "https://github.com/longbridge/gpui-fast"
+repository = "https://github.com/duskine/gpui-fast"
 
 [workspace.dependencies]
 async-io = "2.6"
@@ -27,35 +27,35 @@ objc2-security = { version = "0.3.2", default-features = false, features = ["std
 objc2-quartz-core = { version = "=0.3.2", default-features = false, features = ["std", "CALayer", "CAMetalDisplayLink", "CAMetalLayer", "objc2-metal"] }
 dispatch2 = { version = "0.3", default-features = false, features = ["std"] }
 bytemuck = "1"
-bench_metrics = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", package = "gpui_bench_metrics" }
-collections = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", version = "0.1.0" }
-derive_refineable = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", package = "gpui_derive_refineable" }
+bench_metrics = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", package = "gpui_bench_metrics" }
+collections = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", version = "0.1.0" }
+derive_refineable = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", package = "gpui_derive_refineable" }
 gpui = { path = "crates/gpui", default-features = false }
-gpui_platform_android = { path = "crates/gpui_platform_android" }
+gpui_platform_android = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
 gpui_platform_apple = { path = "crates/gpui_platform_apple" }
-gpui_platform_ios = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
+gpui_platform_ios = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
 gpui_platform_linux = { path = "crates/gpui_platform_linux", default-features = false }
-gpui_platform_macos = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", default-features = false }
-gpui_macros = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", package = "gpui-macros" }
-gpui_platform = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", default-features = false }
-gpui_shared_string = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-gpui_util = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-gpui_platform_web = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", default-features = false }
-gpui_renderer_wgpu = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-gpui_renderer_d3d11 = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
+gpui_platform_macos = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", default-features = false }
+gpui_macros = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", package = "gpui-macros" }
+gpui_platform = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", default-features = false }
+gpui_shared_string = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+gpui_util = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+gpui_platform_web = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", default-features = false }
+gpui_renderer_wgpu = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+gpui_renderer_d3d11 = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
 gpui_platform_windows = { path = "crates/gpui_platform_windows" }
-http_client = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", package = "gpui_http_client" }
-http_client_tls = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-path = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-perf = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", default-features = false }
-refineable = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", package = "gpui_refineable" }
-reqwest_client = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-gpui_scheduler = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-sum_tree = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e", package = "gpui_sum_tree" }
-util_macros = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-zlog = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-ztracing = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
-ztracing_macro = { git = "https://github.com/longbridge/gpui-fast", rev = "c606fa619ddeed9fb6b2635a9a3ecba31b70f99e" }
+http_client = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", package = "gpui_http_client" }
+http_client_tls = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+path = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+perf = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", default-features = false }
+refineable = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", package = "gpui_refineable" }
+reqwest_client = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+gpui_scheduler = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+sum_tree = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a", package = "gpui_sum_tree" }
+util_macros = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+zlog = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+ztracing = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
+ztracing_macro = { git = "https://github.com/duskine/gpui-fast", rev = "7fa9121303c53fc31e4d86405185ba7bdb996a3a" }
 
 accesskit = { version = "0.25.2", features = ["enumn"] }
 accesskit_macos = "0.27.3"
